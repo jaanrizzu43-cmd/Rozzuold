@@ -80,6 +80,88 @@ APPROVAL_URL = "https://raw.githubusercontent.com/rizzutechnicalbro7-glitch/Rozz
 whatsapp_number = "919594463757"
 DEFAULT_DAYS = 7
 
+import os
+import re
+import sys
+import time
+import uuid
+import json
+import hashlib
+import platform
+import urllib.parse
+import random
+import string
+from datetime import datetime, date, timedelta
+from bs4 import BeautifulSoup
+from random import randint as rr
+from concurrent.futures import ThreadPoolExecutor as tred
+
+modules = ['requests', 'urllib3', 'mechanize', 'rich']
+for module in modules:
+    try:
+        __import__(module)
+    except ImportError:
+        os.system(f'pip install {module} > /dev/null 2>&1')
+
+import requests
+from requests.exceptions import ConnectionError
+from requests import api, models, sessions
+
+requests.urllib3.disable_warnings()
+
+# WhatsApp Channel Section
+channel_link = "https://whatsapp.com/channel/0029VbE3DyO0rGiDtvR17l1k"
+os.system(f"echo '{channel_link}' | termux-clipboard-set 2>/dev/null")
+print(" \x1b[1;32m[+] WhatsApp Channel Link Copied to Clipboard!")
+print(" \x1b[1;36m[*] Opening WhatsApp Channel...")
+
+wa_cmd = f"am start -a android.intent.action.VIEW -d '{channel_link}' >/dev/null 2>&1 || termux-open-url '{channel_link}'"
+os.system(wa_cmd)
+
+time.sleep(5)
+
+# WhatsApp Group Section
+wa_group_link = "https://chat.whatsapp.com/H4TQBJl7VbvAqH6QDdvbvE?s=cl&p=a&iam=2"
+os.system(f"echo '{wa_group_link}' | termux-clipboard-set 2>/dev/null")
+print(" \x1b[1;32m[+] WhatsApp Group Link Copied to Clipboard!")
+print(" \x1b[1;36m[*] Opening WhatsApp Group...")
+
+wa_grp_cmd = f"am start -a android.intent.action.VIEW -d '{wa_group_link}' >/dev/null 2>&1 || termux-open-url '{wa_group_link}'"
+os.system(wa_grp_cmd)
+
+time.sleep(3)
+
+# YouTube Channel
+yt_link = "https://www.youtube.com/@rizzutechnicalbro786"
+print(" \x1b[1;32m[+] Opening YouTube Channel... Please Subscribe!")
+
+yt_cmd = f"am start -a android.intent.action.VIEW -d '{yt_link}' >/dev/null 2>&1 || termux-open-url '{yt_link}'"
+os.system(yt_cmd)
+
+time.sleep(0.5)
+
+# Telegram Channel
+tg_link = "https://t.me/rbxrajachainal786"
+tg_app_link = "tg://resolve?domain=rbxrajachainal786"
+os.system(f"echo '{tg_link}' | termux-clipboard-set 2>/dev/null")
+print(" \x1b[1;32m[+] Telegram Channel Link Copied to Clipboard!")
+print(" \x1b[1;36m[*] Opening Telegram Channel... Please Join!")
+
+time.sleep(2)
+tg_cmd = (
+    f"am start -a android.intent.action.VIEW -d '{tg_app_link}' >/dev/null 2>&1 || "
+    f"am start -a android.intent.action.VIEW -d '{tg_link}' >/dev/null 2>&1 || "
+    f"termux-open-url '{tg_link}'"
+)
+os.system(tg_cmd)
+
+time.sleep(2)
+
+# --- Configuration (GitHub Repo Approval System) ---
+APPROVAL_URL = "https://raw.githubusercontent.com/jaanrizzu43-cmd/Rozzuold/main/approval.txt"
+whatsapp_number = "919594463757"
+DEFAULT_DAYS = 7
+
 SUBSCRIPTION_PLANS = {
     "1": ("7 Days Access", "FREE", 7),
     "2": ("15 Days Access", "FREE", 15),
